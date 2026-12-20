@@ -10,7 +10,7 @@
     </ul>
 <?php endif; ?>
 
-<form method="post">
+<form method="post" enctype="multipart/form-data">
     <label for="title">Title</label>
     <input type="text" id="title" name="title" value="<?= e($values['title']) ?>">
 
@@ -53,6 +53,15 @@
 
     <label for="image_alt">Image description (optional)</label>
     <input type="text" id="image_alt" name="image_alt" value="<?= e($values['image_alt']) ?>">
+
+    <label for="file">Image (JPG, PNG or WEBP, maximum 2 MB)</label>
+    <?php if (!empty($currentImageSrc)): ?>
+        <p>Current image:<br>
+            <img src="<?= e($currentImageSrc) ?>" alt="" width="120"><br>
+            Choose a new file only if you want to replace it.</p>
+    <?php endif; ?>
+    <input type="file" id="file" name="file"
+           accept="image/jpeg,image/png,image/webp">
 
     <button type="submit"><?= e($buttonText) ?></button>
     <a href="index.php">Cancel</a>

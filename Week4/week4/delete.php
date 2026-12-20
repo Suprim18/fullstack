@@ -9,7 +9,7 @@ if ($id === false || $id < 1) {
     exit;
 }
 
-$stmt = $pdo->prepare('SELECT CourseID, Title FROM Course WHERE CourseID = :id');
+$stmt = $pdo->prepare('SELECT CourseID, Title, ThumbnailFile FROM Course WHERE CourseID = :id');
 $stmt->execute(['id' => $id]);
 $course = $stmt->fetch();
 if (!$course) {
@@ -22,6 +22,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
         $del = $pdo->prepare('DELETE FROM Course WHERE CourseID = :id');
         $del->execute(['id' => $id]);
+
+        // The record is gone: remove its uploaded image file too.
+        if (!empty($course['ThumbnailFile'])) {
+            $path = __DIR__ . '/uploads/' . basename($course['ThumbnailFile']);
+            if (is_file($path)) {
+                unlink($path);
+            }
+        }
         header('Location: index.php');
         exit;
     } catch (PDOException $e) {

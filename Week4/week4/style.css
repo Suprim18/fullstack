@@ -173,7 +173,7 @@ nav a.nav-add { color: orange; }
 .course .actions a { margin-right: 10px; }
 
 .search { margin-top: 15px; }
-.search input[type=text] { padding: 8px; width: 60%; max-width: 320px; }
+.search input[type=text], .search input[type=search] { padding: 8px; width: 60%; max-width: 320px; }
 
 /* Forms (add / edit / delete) */
 form label { display: block; margin-top: 12px; font-weight: bold; }
@@ -183,3 +183,12 @@ form input[type=text], form select, form textarea {
 button { margin-top: 15px; padding: 8px 16px; cursor: pointer; }
 .errors, .error { background: #fde8e8; color: #a00; padding: 10px 15px; }
 .errors { list-style: inside; }
+
+/* Pagination (Part 2) */
+.search select { padding: 8px; }
+.pagination { margin-top: 15px; }
+.pagination a {
+    display: inline-block; padding: 6px 12px; margin-right: 4px;
+    background: white; color: black; text-decoration: none; border: 1px solid #999;
+}
+.pagination a.current { background: black; color: white; }
